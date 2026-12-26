@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://faultline.vercel.app/sitemap.xml

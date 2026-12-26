@@ -1,0 +1,17 @@
+# Faultline
+
+> Faultline is a system design simulator for studying rate limiting in distributed systems. It runs 100% in the browser, requires no signup and uses no backend database. Traffic is simulated, so no requests reach a target service.
+
+## Tools and reference
+
+- [Home and HLD & LLD coverage](https://faultline.vercel.app/): High-level design (HLD) covers traffic spikes, caching, backpressure, circuit breakers and capacity planning. Low-level design (LLD) covers limiter state, concurrent updates and atomic Redis Lua scripts.
+- [Interactive system design lab](https://faultline.vercel.app/lab): Run Token Bucket, Leaky Bucket, Fixed Window Counter or Sliding Window Log with seeded arrivals. Test Cache Stampede, Retry Storm and Noisy Neighbor. Compare request coalescing, jittered exponential backoff and circuit breaking. Export Nginx directives, Redis Lua, FastAPI middleware and Markdown snapshots.
+- [Redis capacity calculator](https://faultline.vercel.app/calculator): Estimate average and peak RPS, memory, bandwidth, Redis operations and monthly ElastiCache cost. Transfer peak load and algorithm to the lab.
+- [System design FAQ](https://faultline.vercel.app/faq): Interview preparation, backend architecture trade-offs, boundary spikes, concurrency invariants and local-first privacy.
+- [Privacy](https://faultline.vercel.app/privacy): Browser storage and optional analytics.
+- [Terms](https://faultline.vercel.app/terms): Educational estimates and the limits of exported configurations.
+
+## More detail
+
+- [Full technical reference](https://faultline.vercel.app/llms-full.txt)
+- [Sitemap](https://faultline.vercel.app/sitemap.xml)

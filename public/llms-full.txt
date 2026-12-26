@@ -1,0 +1,67 @@
+# Faultline
+
+> Faultline is a system design simulator for studying rate limiting in distributed systems. It runs 100% in the browser, requires no signup and uses no backend database. Traffic is simulated, so no requests reach a target service.
+
+## Tools and reference
+
+- [Home and HLD & LLD coverage](https://faultline.vercel.app/): High-level design (HLD) covers traffic spikes, caching, backpressure, circuit breakers and capacity planning. Low-level design (LLD) covers limiter state, concurrent updates and atomic Redis Lua scripts.
+- [Interactive system design lab](https://faultline.vercel.app/lab): Run Token Bucket, Leaky Bucket, Fixed Window Counter or Sliding Window Log with seeded arrivals. Test Cache Stampede, Retry Storm and Noisy Neighbor. Compare request coalescing, jittered exponential backoff and circuit breaking. Export Nginx directives, Redis Lua, FastAPI middleware and Markdown snapshots.
+- [Redis capacity calculator](https://faultline.vercel.app/calculator): Estimate average and peak RPS, memory, bandwidth, Redis operations and monthly ElastiCache cost. Transfer peak load and algorithm to the lab.
+- [System design FAQ](https://faultline.vercel.app/faq): Interview preparation, backend architecture trade-offs, boundary spikes, concurrency invariants and local-first privacy.
+- [Privacy](https://faultline.vercel.app/privacy): Browser storage and optional analytics.
+- [Terms](https://faultline.vercel.app/terms): Educational estimates and the limits of exported configurations.
+
+## System design interview preparation
+
+Start with daily users, requests per user and a peak multiplier. Estimate peak traffic, place a rate limiter in the request path and state what happens to an excess request. Choose an algorithm and test the same load before and after a fault. Explain any change in tail latency alongside the drop rate.
+
+### High-level design (HLD)
+
+A request passes through the limiter before reaching the cache. A cache miss can require database work. Limiters bound admissions. A bounded queue can absorb a brief spike, but adds waiting time. Rejecting excess requests signals backpressure to the caller. A circuit breaker limits further work while an origin is failing. Faultline models an origin that can start 1,000 reads per second.
+
+### Low-level design (LLD)
+
+| Algorithm | State per key | Admission rule and cost |
+| --- | --- | --- |
+| Token Bucket | Available tokens and last update | Refill up to capacity and spend one token per admission. Stored tokens allow a burst. |
+| Leaky Bucket | Queue level and last update | Drain at a fixed rate and reject overflow. Buffered work waits for release. |
+| Fixed Window Counter | Window identifier and count | Reset on aligned boundaries. Two adjacent windows can admit twice the quota in a short interval. |
+| Sliding Window Log | One timestamp per retained admission | Count admissions in the rolling window. Expire entries at or before the cutoff. Higher limits require more memory. |
+
+Concurrency invariant: two requests cannot consume the same remaining token. Redis Lua checks and updates the quota atomically. Other clients must wait for the script, so its execution time matters.
+
+## Deterministic simulator
+
+Each run lasts 30 seconds with 60 snapshots at 500 ms intervals. Mulberry32 seeds request arrival times and a separate retry jitter sequence. Simultaneous events run in insertion order. Bucket rates equal capacity divided by the window in seconds. The lab accepts 1 to 10,000 requests per second.
+
+| Fault | Model | Experiment |
+| --- | --- | --- |
+| Cache Stampede | Hot keys expire for one second at 6, 10, 14 and 18 seconds, causing ten reads per affected request. | Enable Request Coalescing. Concurrent misses can share one in-flight read. |
+| Retry Storm | Origin latency rises from 50 to 2,000 ms from second 6 until second 22. Timed-out attempts can trigger up to two retries. | Jittered Exponential Backoff spreads retry delays across up to 2 and 4 seconds. |
+| Noisy Neighbor | A competing tenant takes seven out of ten admitted slots. | Compare foreground drops with and without contention at the same quota. |
+
+The circuit breaker starts Closed. Five consecutive origin responses taking at least one second open it for three seconds. Half-Open permits one probe. Success closes the breaker and failure restarts the cooldown.
+
+### Metrics
+
+Allowed and dropped count foreground attempts per tick, including retries. Latency p95 and p99 include queue time for completed attempts. Zero indicates no completions. Queue depth includes in-flight requests. Error rate is drops plus slow origin completions divided by drops plus all completions. The timeline also shows database reads, retries, competing tenant admissions and breaker state.
+
+### Configuration exports
+
+Nginx limit_req_zone and limit_req approximate the quota with a leaky bucket. Redis Lua implements the selected limiter. The FastAPI example calls the matching limiter.lua script. A Markdown report records the scenario, seed, totals and timeline. Validate generated code in staging.
+
+## Redis capacity planning
+
+- Average RPS = daily active users × requests per user per day / 86,400.
+- Peak RPS = average RPS × peak multiplier, rounded up.
+- Active keys = the smaller of daily users and peak RPS × key TTL in seconds, rounded up.
+- Peak memory = active keys × bytes per key. Sliding Window Log adds 64 bytes per retained request. Replicas are excluded.
+- Network estimate assumes 256 bytes per round trip. Peak operations budget two Redis commands per fixed counter request, three per token bucket request and four per sliding log request.
+- Monthly cost uses average traffic and example US East (N. Virginia) ElastiCache Serverless for Valkey rates over 730 hours. This is a planning estimate. See [AWS pricing](https://aws.amazon.com/elasticache/pricing/).
+- The calculator sends peak RPS and algorithm through the lab URL. Example: [116 RPS with Token Bucket](https://faultline.vercel.app/lab?rps=116&algo=token).
+
+## Local-first privacy and scope
+
+Simulation and calculation run locally. A shared URL can reveal algorithm, fault or peak load. The browser stores explicit theme and consent choices. Optional Plausible events require consent and exclude inputs. Google Fonts serves IBM Plex. Estimates are educational and carry no service-level guarantee.
+
+[Discovery index](https://faultline.vercel.app/llms.txt) | [Sitemap](https://faultline.vercel.app/sitemap.xml)

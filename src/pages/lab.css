@@ -1,0 +1,197 @@
+.workbench {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.lab h2 {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+.lab .btn {
+  padding: 7px 15px;
+}
+.lab button:disabled {
+  cursor: wait;
+}
+
+.controls > div {
+  padding: 18px;
+}
+.controls > div + div {
+  border-top: 1px solid var(--color-line);
+}
+.controls label {
+  display: block;
+}
+.controls select,
+.controls input[type="number"] {
+  width: 100%;
+  display: block;
+  padding: 7px;
+  border: 1px solid var(--color-muted);
+  border-radius: 2px;
+  margin-top: 6px;
+}
+.controls .option {
+  margin-top: 10px;
+  padding: 8px 10px;
+}
+.controls small {
+  font-size: 1rem;
+}
+.controls .fix {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+  cursor: pointer;
+}
+.controls input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 0;
+  padding: 0;
+}
+.telemetry {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.telemetry strong {
+  font-family: var(--font-mono);
+}
+.telemetry .btn {
+  min-width: 78px;
+  padding-inline: 8px;
+}
+.state {
+  border: 1px solid currentColor;
+  padding: 2px 7px;
+  margin-left: 6px;
+  border-radius: 2px;
+}
+.plot {
+  padding: 16px;
+  min-width: 0;
+}
+.plotarea {
+  position: relative;
+  margin: 16px 5px 0 56px;
+  color: var(--color-muted);
+  font: 16px var(--font-mono);
+}
+.plotarea > span {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -4px;
+}
+.plotarea > span + span {
+  top: auto;
+  bottom: 24px;
+}
+.plotarea svg {
+  width: 100%;
+  height: 130px;
+  margin-bottom: 8px;
+  cursor: crosshair;
+  overflow: visible;
+}
+.plotarea svg * {
+  vector-effect: non-scaling-stroke;
+}
+.loading {
+  padding: 24px;
+  color: var(--color-muted);
+  min-height: 980px;
+  background: linear-gradient(
+    100deg,
+    var(--surface) 30%,
+    var(--tint) 50%,
+    var(--surface) 70%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    animation: none;
+  }
+}
+@media (max-width: 850px) {
+  .workbench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.exports pre {
+  padding: 16px;
+
+  line-height: 1.65;
+  overflow: auto;
+  background: var(--paper);
+  border: 1px solid var(--color-line);
+  max-height: 420px;
+}
+.exports button[aria-pressed="true"] {
+  color: var(--color-accent);
+  border-bottom: 2px solid currentColor;
+}
+.exports button[aria-pressed] {
+  padding-block: 8px;
+  font-weight: 500;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  text-align: left;
+  background: var(--surface);
+  font-weight: 500;
+}
+.option:hover {
+  background: var(--tint);
+}
+.option[aria-pressed="true"] {
+  color: var(--fault);
+  border-color: currentColor;
+}
+.state {
+  display: inline-block;
+  white-space: nowrap;
+}
+.lab-guide {
+  margin-top: 40px;
+}
+.lab-guide li {
+  max-width: 68ch;
+  margin-block: 12px;
+  color: var(--muted);
+}
+.lab-guide strong {
+  color: var(--ink);
+}
+@media (max-width: 480px) {
+  .controls > div,
+  .plot {
+    padding: 12px;
+  }
+  .telemetry .btn {
+    min-width: 64px;
+  }
+  .telemetry input[type="range"] {
+    min-width: 35px;
+  }
+}
