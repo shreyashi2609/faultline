@@ -85,6 +85,12 @@ export function PageMeta({ path }: { path: string }) {
     <>
       <Helmet>
         <title>{title}</title>
+        {path === "/" && (
+          <meta
+            name="google-site-verification"
+            content="jMK_ile4ZYbz0k55qOKdoQGq8b2xecUHOghvDHNlbqU"
+          />
+        )}
         <meta name="description" content={description} />
         {known ? (
           <link rel="canonical" href={url} />
