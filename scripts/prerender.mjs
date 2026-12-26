@@ -30,7 +30,7 @@ function hash(pattern) {
     "'sha256-" + createHash("sha256").update(source).digest("base64") + "'"
   );
 }
-const env = loadEnv("production", process.cwd(), "VITE_");
+const env = loadEnv("production", process.cwd(), "VITE_ANALYTICS_DOMAIN");
 let headers = (await readFile("public/_headers", "utf8"))
   .replace(
     /(script-src 'self' )'sha256-[^']+'/,
