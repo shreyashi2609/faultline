@@ -1,4 +1,4 @@
-import { build, loadEnv } from "vite";
+import { build } from "vite";
 import { createHash } from "node:crypto";
 import { unlink, rmdir, readdir } from "node:fs/promises";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
@@ -30,8 +30,7 @@ function hash(pattern) {
     "'sha256-" + createHash("sha256").update(source).digest("base64") + "'"
   );
 }
-const env = loadEnv("production", process.cwd(), "VITE_ANALYTICS_DOMAIN");
-let headers = (await readFile("public/_headers", "utf8"))
+const headers = (await readFile("public/_headers", "utf8"))
   .replace(
     /(script-src 'self' )'sha256-[^']+'/,
     "$1" + hash(/<script>([\s\S]*?)<\/script>/),
@@ -40,12 +39,6 @@ let headers = (await readFile("public/_headers", "utf8"))
     /(style-src 'self' )'sha256-[^']+'/,
     "$1" + hash(/<style>([\s\S]*?)<\/style>/),
   );
-if (env.VITE_ANALYTICS_DOMAIN?.trim()) {
-  headers = headers.replace(
-    "connect-src 'self';",
-    "connect-src 'self' https://plausible.io;",
-  );
-}
 await writeFile("dist/_headers", headers);
 for (const path of routes) {
   const css = path === "/lab" ? (manifest["src/pages/Lab.tsx"].css ?? []) : [];

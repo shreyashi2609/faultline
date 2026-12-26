@@ -1,35 +1,35 @@
-import { consent, consentKey, loadAnalytics } from "../lib/analytics";
-import { useEffect, useState, useRef } from "react";
+import { consentKey } from "../lib/analytics";
+import { useEffect, useRef } from "react";
+
+type Choice = "accepted" | "rejected";
 
 export default function Cookies({
+  choice,
+  setChoice,
   settings,
   close,
   sticky,
 }: {
+  choice: Choice | null;
+  setChoice: (value: Choice) => void;
   settings: boolean;
   close: () => void;
   sticky: boolean;
 }) {
-  const [choice, setChoice] = useState(consent);
   const panel = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (choice === "accepted") void loadAnalytics();
-  }, [choice]);
-  useEffect(() => {
-    const sync = () => setChoice(consent());
-    window.addEventListener("storage", sync);
-    return () => window.removeEventListener("storage", sync);
-  }, []);
   useEffect(() => {
     if (settings) panel.current?.focus();
   }, [settings]);
-  function choose(value: "accepted" | "rejected") {
+  function choose(value: Choice) {
     try {
       localStorage.setItem(consentKey, value);
       localStorage.removeItem("views");
       localStorage.removeItem("consent");
     } catch {
-      /* Session only when storage is blocked */
+      // Never start analytics without stored consent.
+      setChoice("rejected");
+      close();
+      return;
     }
     setChoice(value);
     close();
@@ -45,8 +45,8 @@ export default function Cookies({
     >
       <strong>Cookie preferences</strong>
       <p className="my-2">
-        Allow Plausible to count fault activations, exports, calculator use and
-        theme changes?{" "}
+        Allow cookieless Vercel Web Analytics to count pageviews, fault
+        activations, exports, calculator use and theme changes?{" "}
         <a className="underline" href="/privacy">
           Privacy policy
         </a>

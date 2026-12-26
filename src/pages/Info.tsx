@@ -27,12 +27,15 @@ export function Privacy() {
       </p>
       <h2>Cookie preferences and analytics</h2>
       <p>
-        Analytics stays off until you choose Accept in the cookie banner. We
-        save your choice in your browser’s <code>localStorage</code>. When
-        enabled, Plausible receives only events for activating a fault,
-        exporting a configuration, using the calculator or switching themes. We
-        exclude input values, query parameters and page views. As with any
-        network request, Plausible receives your IP address and browser headers.
+        With your consent, Faultline uses anonymous, cookieless Vercel Web
+        Analytics to count pageviews and see which routes are most popular. We
+        save your choice in <code>localStorage</code> in your browser.
+      </p>
+      <p className="mt-4">
+        We also count how often people activate a fault, export a configuration
+        or snapshot, use the calculator and switch themes. Faultline collects no
+        personally identifiable information in these analytics. We exclude query
+        strings, URL fragments, input values and export contents.
       </p>
       <p className="mt-4">
         To withdraw consent, open Cookie Preferences in the footer and choose

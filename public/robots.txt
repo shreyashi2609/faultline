@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://faultline.vercel.app/sitemap.xml
+Sitemap: https://faultline-teal.vercel.app/sitemap.xml

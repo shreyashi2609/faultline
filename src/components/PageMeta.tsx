@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { createPortal } from "react-dom";
 import { questions } from "../pages/FAQ";
 
-const origin = "https://faultline.vercel.app";
+const origin = "https://faultline-teal.vercel.app";
 const image = origin + "/og-image.png";
 const imageAlt =
   "Faultline, Interactive System Design, HLD & LLD Simulator. A diagram shows requests passing through a rate limiter and cache to a database.";
@@ -25,7 +25,7 @@ export const metadata = {
   ],
   "/privacy": [
     "Privacy Policy | Faultline",
-    "Learn how Faultline runs simulations locally, stores your preferences and limits optional Plausible analytics to four actions.",
+    "Learn how Faultline runs simulations locally, stores your preferences and uses optional cookieless Vercel Web Analytics.",
   ],
   "/terms": [
     "Terms of Use | Faultline",

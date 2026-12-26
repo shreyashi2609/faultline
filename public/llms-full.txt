@@ -4,12 +4,12 @@
 
 ## Tools and reference
 
-- [Home and HLD & LLD coverage](https://faultline.vercel.app/): High-level design (HLD) covers traffic spikes, caching, backpressure, circuit breakers and capacity planning. Low-level design (LLD) covers limiter state, concurrent updates and atomic Redis Lua scripts.
-- [Interactive system design lab](https://faultline.vercel.app/lab): Run Token Bucket, Leaky Bucket, Fixed Window Counter or Sliding Window Log with seeded arrivals. Test Cache Stampede, Retry Storm and Noisy Neighbor. Compare request coalescing, jittered exponential backoff and circuit breaking. Export Nginx directives, Redis Lua, FastAPI middleware and Markdown snapshots.
-- [Redis capacity calculator](https://faultline.vercel.app/calculator): Estimate average and peak RPS, memory, bandwidth, Redis operations and monthly ElastiCache cost. Transfer peak load and algorithm to the lab.
-- [System design FAQ](https://faultline.vercel.app/faq): Interview preparation, backend architecture trade-offs, boundary spikes, concurrency invariants and local-first privacy.
-- [Privacy](https://faultline.vercel.app/privacy): Browser storage and optional analytics.
-- [Terms](https://faultline.vercel.app/terms): Educational estimates and the limits of exported configurations.
+- [Home and HLD & LLD coverage](https://faultline-teal.vercel.app/): High-level design (HLD) covers traffic spikes, caching, backpressure, circuit breakers and capacity planning. Low-level design (LLD) covers limiter state, concurrent updates and atomic Redis Lua scripts.
+- [Interactive system design lab](https://faultline-teal.vercel.app/lab): Run Token Bucket, Leaky Bucket, Fixed Window Counter or Sliding Window Log with seeded arrivals. Test Cache Stampede, Retry Storm and Noisy Neighbor. Compare request coalescing, jittered exponential backoff and circuit breaking. Export Nginx directives, Redis Lua, FastAPI middleware and Markdown snapshots.
+- [Redis capacity calculator](https://faultline-teal.vercel.app/calculator): Estimate average and peak RPS, memory, bandwidth, Redis operations and monthly ElastiCache cost. Transfer peak load and algorithm to the lab.
+- [System design FAQ](https://faultline-teal.vercel.app/faq): Interview preparation, backend architecture trade-offs, boundary spikes, concurrency invariants and local-first privacy.
+- [Privacy](https://faultline-teal.vercel.app/privacy): Browser storage and optional analytics.
+- [Terms](https://faultline-teal.vercel.app/terms): Educational estimates and the limits of exported configurations.
 
 ## System design interview preparation
 
@@ -58,10 +58,10 @@ Nginx limit_req_zone and limit_req approximate the quota with a leaky bucket. Re
 - Peak memory = active keys × bytes per key. Sliding Window Log adds 64 bytes per retained request. Replicas are excluded.
 - Network estimate assumes 256 bytes per round trip. Peak operations budget two Redis commands per fixed counter request, three per token bucket request and four per sliding log request.
 - Monthly cost uses average traffic and example US East (N. Virginia) ElastiCache Serverless for Valkey rates over 730 hours. This is a planning estimate. See [AWS pricing](https://aws.amazon.com/elasticache/pricing/).
-- The calculator sends peak RPS and algorithm through the lab URL. Example: [116 RPS with Token Bucket](https://faultline.vercel.app/lab?rps=116&algo=token).
+- The calculator sends peak RPS and algorithm through the lab URL. Example: [116 RPS with Token Bucket](https://faultline-teal.vercel.app/lab?rps=116&algo=token).
 
 ## Local-first privacy and scope
 
-Simulation and calculation run locally. A shared URL can reveal algorithm, fault or peak load. The browser stores explicit theme and consent choices. Optional Plausible events require consent and exclude inputs. Google Fonts serves IBM Plex. Estimates are educational and carry no service-level guarantee.
+Simulation and calculation run locally. A shared URL can reveal algorithm, fault or peak load. The browser stores explicit theme and consent choices. Cookieless Vercel Web Analytics requires consent. It counts pageviews, fault activations, exports, calculator use and theme changes without input values. Google Fonts serves IBM Plex. Estimates are educational and carry no service-level guarantee.
 
-[Discovery index](https://faultline.vercel.app/llms.txt) | [Sitemap](https://faultline.vercel.app/sitemap.xml)
+[Discovery index](https://faultline-teal.vercel.app/llms.txt) | [Sitemap](https://faultline-teal.vercel.app/sitemap.xml)

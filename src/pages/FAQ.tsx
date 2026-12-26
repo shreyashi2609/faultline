@@ -43,7 +43,7 @@ export const questions = [
   ],
   [
     "What does local-first privacy mean in Faultline?",
-    "The lab runs locally and sends no simulation traffic to your infrastructure. The lab URL can reveal peak RPS and algorithm to anyone with the link and to the host on reload. With consent, Plausible counts calculator use, fault activations, exports and theme changes without sending configuration values.",
+    "The lab runs locally and sends no simulation traffic to your infrastructure. The lab URL can reveal peak RPS and algorithm to anyone with the link and to the host on reload. With consent, Vercel Web Analytics counts pageviews and four actions. Faultline excludes query parameters and configuration values from analytics.",
   ],
 ];
 export function FAQ() {

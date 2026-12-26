@@ -1,4 +1,4 @@
-const contactEmail = "shreyashi.s2005@gmail.com";
+const contactEmail = "shreyashisrivastava328@gmail.com";
 
 export function Contact() {
   return (

@@ -7,6 +7,8 @@ import { Privacy, Terms, Missing } from "./pages/Info";
 import Cookies from "./components/Cookies";
 import { Contact } from "./components/Contact";
 import { PageMeta } from "./components/PageMeta";
+import { Analytics } from "@vercel/analytics/react";
+import { beforeSend, consent } from "./lib/analytics";
 
 function pagesFor(Lab: ComponentType, Calculator: ComponentType) {
   return [
@@ -65,6 +67,13 @@ export function App({
   const title = pages.find((p) => p[0] === path)?.[1] ?? "Page not found";
   const [menu, setMenu] = useState(false);
   const [settings, setSettings] = useState(false);
+  const [choice, setChoice] = useState(consent);
+  const analyticsRoute = pages.find(([url]) => url === path)?.[0] ?? null;
+  useEffect(() => {
+    const sync = () => setChoice(consent());
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
   const sticky = !["/lab", "/calculator"].includes(path);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -160,10 +169,19 @@ export function App({
         </div>
       )}
       <Cookies
+        choice={choice}
+        setChoice={setChoice}
         settings={settings}
         close={() => setSettings(false)}
         sticky={sticky}
       />
+      {import.meta.env.PROD && choice === "accepted" && (
+        <Analytics
+          route={analyticsRoute}
+          path={analyticsRoute}
+          beforeSend={beforeSend}
+        />
+      )}
     </>
   );
 }
